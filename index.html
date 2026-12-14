@@ -6,7 +6,7 @@
     <title>Inicio · Sublivo, tu esencia, tu estilo</title>
     <meta
       name="description"
-      content="Réplicas 1.1 de perfumes originales en Tunja, con envíos a todo el país. Hombre, mujer y por marca."
+      content="Réplicas 1.1 de perfumes originales en Tunja, con envíos a todo el país. Hombre, mujer y decants."
     />
     <link rel="icon" href="img/favicon.png" />
     <meta name="theme-color" content="#ffffff" />
@@ -18,12 +18,12 @@
     <!-- Menú principal -->
     <nav class="nav">
       <div class="wrap">
-        <a class="logo" href="index.html"><img src="img/logo.png" alt="Sublivo" /></a>
+        <a class="logo" href="index.html"><img class="pk" src="img/logo.png" alt="Sublivo" /><img class="az" src="img/logo-azul.png" alt="" /></a>
         <div class="links">
           <a href="index.html" class="on">Inicio</a>
           <a href="hombre.html">Hombre</a>
           <a href="mujer.html">Mujer</a>
-          <a href="marcas.html">Marcas</a>
+          <a href="decants.html">Decants</a>
         </div>
         <button class="cartbtn" data-a="open">Carrito (<span class="cartn">0</span>)</button>
       </div>
@@ -34,7 +34,11 @@
       <i class="blob b2"></i>
       <div class="wrap">
         <div class="ht">
-          <img class="big" src="img/imagotipo-crema.png" alt="Sublivo, tu esencia, tu estilo" />
+          <!-- Logo: una ola de color (blanco, rosado y azul) recorre las letras. Lo dibuja app.js en el canvas; la imagen es el respaldo -->
+          <div class="bigs">
+            <img class="base" src="img/imagotipo-crema.png" alt="Sublivo, tu esencia, tu estilo" />
+            <canvas id="wave" width="900" height="397" aria-hidden="true"></canvas>
+          </div>
           <h1>Hay un perfume hecho para ti</h1>
           <p>
             Réplicas 1.1 inspiradas en los perfumes originales: excelente calidad, muy buena fijación y un
@@ -43,7 +47,7 @@
           <div class="cta">
             <a class="btn lg" href="mujer.html">Para ella</a>
             <a class="btn lg" href="hombre.html">Para él</a>
-            <a class="btn line lg" href="marcas.html">Por marca</a>
+            <a class="btn line lg" href="decants.html">Decants</a>
           </div>
         </div>
         <div class="pics">
@@ -58,13 +62,13 @@
         TU ESENCIA, TU ESTILO ✦ SUBLIVO PERFUMERÍA ✦ ENVÍOS A TODO EL PAÍS ✦ DOMICILIO GRATIS EN TUNJA ✦
       </div>
     </div>
-    <!-- Colecciones: hombre, mujer y marcas -->
+    <!-- Colecciones: hombre, mujer y decants -->
     <section class="s">
       <div class="wrap">
         <div class="head">
           <h2>Elige tu colección</h2>
           <p>
-            Explora el catálogo completo por hombre, por mujer o por tu marca favorita. Agrega al carrito lo
+            Explora el catálogo completo por hombre, por mujer o en decants. Agrega al carrito lo
             que te guste y pide por WhatsApp.
           </p>
         </div>
@@ -83,10 +87,10 @@
             </div>
             <span class="num">02</span>
           </a>
-          <a class="card c3" href="marcas.html">
+          <a class="card c3" href="decants.html">
             <div>
-              <h3>Por marca</h3>
-              <p>46 marcas</p>
+              <h3>Decants</h3>
+              <p>136 fragancias</p>
             </div>
             <span class="num">03</span>
           </a>
@@ -133,7 +137,7 @@
     <footer class="foot">
       <div class="wrap">
         <div>
-          <div class="logo"><img src="img/imagotipo.png" alt="Sublivo, tu esencia, tu estilo" /></div>
+          <div class="logo"><img class="pk" src="img/imagotipo.png" alt="Sublivo, tu esencia, tu estilo" /><img class="az" src="img/imagotipo-azul.png" alt="" /></div>
           <p>
             Réplicas 1.1 de perfumes originales, con excelente calidad y muy buena fijación. Estamos en Tunja, Boyacá. ¿No ves tu perfume favorito? Escríbenos y confirmamos su disponibilidad.
           </p>
@@ -141,7 +145,7 @@
         <div class="links">
           <a href="hombre.html">Hombre</a>
           <a href="mujer.html">Mujer</a>
-          <a href="marcas.html">Marcas</a>
+          <a href="decants.html">Decants</a>
         </div>
       </div>
     </footer>

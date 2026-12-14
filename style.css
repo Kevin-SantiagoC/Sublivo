@@ -1,6 +1,7 @@
 /* ============================================================
    SUBLIVO · estilos del sitio
-   Colores de marca: rosado #f8c7dc · crema #fffce9 · blanco · texto #2b2b2b
+   Colores de marca: rosado #f8c7dc · azul #101936 · blanco · texto #2b2b2b
+   El azul (--azul) viste Hombre; --ac es el color de acento (rosado, o azul en .azul)
    Tipografía: Champagne & Limousines (carpeta fonts/)
    ============================================================ */
 @font-face {
@@ -25,7 +26,9 @@
   font-display: swap;
 }
 :root {
-  --bone: #fffce9;
+  --bone: #ffffff;
+  --azul: #101936;
+  --ac: #f8c7dc;
   --paper: #fff;
   --pink: #f8c7dc;
   --ink: #2b2b2b;
@@ -531,7 +534,7 @@ body {
   font-weight: 700;
 }
 .announce {
-  background: var(--pink);
+  background: var(--ac);
   border: 0;
   color: var(--ink);
   font-weight: 700;
@@ -554,7 +557,7 @@ body {
   color: var(--ink);
 }
 .hero {
-  background: var(--pink);
+  background: var(--ac);
   color: var(--ink);
 }
 .hero p {
@@ -567,8 +570,8 @@ body {
   border-color: var(--ink);
 }
 .card.dark {
-  background: var(--pink);
-  border-color: var(--pink);
+  background: var(--ac);
+  border-color: var(--ac);
   color: var(--ink);
 }
 .card.dark .num,
@@ -583,13 +586,13 @@ body {
   width: auto;
 }
 .foot p {
-  color: var(--pink);
+  color: var(--ac);
 }
 .pill.on {
   color: var(--bone);
 }
 .pill.on small {
-  color: var(--pink);
+  color: var(--ac);
 }
 .ov {
   background: rgba(0, 0, 0, 0.35);
@@ -644,8 +647,8 @@ body.has {
   transform: scale(0.96);
 }
 .btn.pk {
-  background: var(--pink);
-  border-color: var(--pink);
+  background: var(--ac);
+  border-color: var(--ac);
   color: var(--ink);
 }
 .btn.pk:hover {
@@ -654,11 +657,11 @@ body.has {
 }
 .btn.lt {
   background: transparent;
-  color: var(--pink);
-  border-color: var(--pink);
+  color: var(--ac);
+  border-color: var(--ac);
 }
 .btn.lt:hover {
-  background: var(--pink);
+  background: var(--ac);
   color: var(--ink);
 }
 .btn.line {
@@ -678,16 +681,16 @@ body.has {
   padding: 12px 16px;
 }
 .cartbtn {
-  border: 1.5px solid var(--pink);
+  border: 1.5px solid var(--ac);
   border-radius: 999px;
   padding: 7px 16px;
-  color: var(--pink);
+  color: var(--ac);
   transition:
     background 0.2s,
     color 0.2s;
 }
 .cartbtn:hover {
-  background: var(--pink);
+  background: var(--ac);
   color: var(--ink);
   text-decoration: none;
 }
@@ -746,7 +749,7 @@ body.has {
 }
 .marq {
   background: var(--ink);
-  color: var(--pink);
+  color: var(--ac);
   overflow: hidden;
   white-space: nowrap;
   padding: 14px 0;
@@ -802,11 +805,11 @@ a.card:hover::after {
 }
 .c1 p,
 .c1 .num {
-  color: var(--pink);
+  color: var(--ac);
 }
 .card.c2 {
-  background: var(--pink);
-  border-color: var(--pink);
+  background: var(--ac);
+  border-color: var(--ac);
   color: var(--ink);
 }
 .c2::after {
@@ -818,12 +821,12 @@ a.card:hover::after {
 }
 .card.c3 {
   background: #fff;
-  border-color: var(--pink);
+  border-color: var(--ac);
 }
 .pagehead {
   position: relative;
   overflow: hidden;
-  background: var(--pink);
+  background: var(--ac);
   padding: 64px 0 56px;
   margin-bottom: 48px;
   text-align: left;
@@ -857,19 +860,19 @@ a.card:hover::after {
 .tools select {
   border-radius: 999px;
   padding: 11px 18px;
-  border-color: var(--pink);
+  border-color: var(--ac);
   border-width: 1.5px;
 }
 .pill {
   border-radius: 999px;
-  border-color: var(--pink);
+  border-color: var(--ac);
   border-width: 1.5px;
   transition:
     background 0.2s,
     transform 0.15s;
 }
 .pill:hover {
-  background: var(--pink);
+  background: var(--ac);
   transform: translateY(-1px);
 }
 .pill.on:hover {
@@ -886,7 +889,7 @@ a.card:hover::after {
 }
 .p:hover {
   transform: translateY(-4px);
-  border-color: var(--pink);
+  border-color: var(--ac);
 }
 .ph {
   position: relative;
@@ -913,22 +916,22 @@ a.card:hover::after {
 }
 .fv.on {
   background: var(--ink);
-  color: var(--pink);
+  color: var(--ac);
 }
 .p .btn.full {
-  background: var(--pink);
-  border-color: var(--pink);
+  background: var(--ac);
+  border-color: var(--ac);
   color: var(--ink);
 }
 .p .btn.full:hover {
   background: var(--ink);
   border-color: var(--ink);
-  color: var(--pink);
+  color: var(--ac);
 }
 .step {
   border-radius: 999px;
-  border-color: var(--pink);
-  background: var(--pink);
+  border-color: var(--ac);
+  background: var(--ac);
   overflow: hidden;
 }
 .step button {
@@ -953,7 +956,7 @@ a.card:hover::after {
   z-index: 15;
   background: var(--ink);
   color: var(--bone);
-  border-top: 3px solid var(--pink);
+  border-top: 3px solid var(--ac);
   transform: translateY(110%);
   transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2);
 }
@@ -983,14 +986,14 @@ body.open .bar {
   min-width: 32px;
   height: 32px;
   border-radius: 999px;
-  background: var(--pink);
+  background: var(--ac);
   color: var(--ink);
   font-weight: 700;
   margin-right: 8px;
 }
 .bp {
   margin-left: 12px;
-  color: var(--pink);
+  color: var(--ac);
   font-size: 21px;
 }
 .ba {
@@ -1318,25 +1321,25 @@ body {
    TEMA CLARO: blanco en lugar de vino tinto
    (encabezado, pie, cinta, barra del carrito y botones)
    ============================================================ */
-.nav{background:#fff;border-bottom:2px solid var(--pink)}
+.nav{background:#fff;border-bottom:2px solid var(--ac)}
 .links,.cartbtn{color:var(--ink)}
-.cartbtn{border-color:var(--pink);background:#fff}.cartbtn:hover{background:var(--pink);color:var(--ink)}
-.links a.on{text-decoration-color:var(--pink);text-decoration-thickness:3px}
-.foot{background:#fff;color:var(--ink);border-top:2px solid var(--pink)}.foot p{color:var(--stone)}.foot .links a{color:var(--ink)}
-.marq{background:#fff;color:var(--ink);border-bottom:2px solid var(--pink)}
-.btn{background:var(--pink);border-color:var(--pink);color:var(--ink)}.btn:hover{background:#fbd9e8;border-color:#fbd9e8}
+.cartbtn{border-color:var(--ac);background:#fff}.cartbtn:hover{background:var(--ac);color:var(--ink)}
+.links a.on{text-decoration-color:var(--ac);text-decoration-thickness:3px}
+.foot{background:#fff;color:var(--ink);border-top:2px solid var(--ac)}.foot p{color:var(--stone)}.foot .links a{color:var(--ink)}
+.marq{background:#fff;color:var(--ink);border-bottom:2px solid var(--ac)}
+.btn{background:var(--ac);border-color:var(--ac);color:var(--ink)}.btn:hover{background:#fbd9e8;border-color:#fbd9e8}
 .hero .btn,.hero .btn.light{background:#fff;border-color:#fff;color:var(--ink)}.hero .btn:hover{background:var(--bone);border-color:var(--bone)}
 .btn.line,.hero .btn.line{background:transparent;border-color:var(--ink);color:var(--ink)}.btn.line:hover,.hero .btn.line:hover{background:var(--ink);border-color:var(--ink);color:#fff}
 .btn.lt{background:transparent;border-color:var(--ink);color:var(--ink)}.btn.lt:hover{background:var(--ink);color:#fff}
 .p .btn.full:hover{background:#fff;border-color:var(--ink);color:var(--ink)}
-.pill.on,.pill.on:hover{background:var(--pink);color:var(--ink);border-color:var(--ink)}.pill.on small{color:var(--ink)}
-.fv.on{background:var(--pink);color:var(--ink)}
-.bar{background:#fff;color:var(--ink);border-top:3px solid var(--pink)}.bp{color:var(--ink);font-weight:700}
-.card.c1{background:var(--pink);border-color:var(--pink);color:var(--ink)}.c1 p,.c1 .num{color:var(--ink)}
+.pill.on,.pill.on:hover{background:var(--ac);color:var(--ink);border-color:var(--ink)}.pill.on small{color:var(--ink)}
+.fv.on{background:var(--ac);color:var(--ink)}
+.bar{background:#fff;color:var(--ink);border-top:3px solid var(--ac)}.bp{color:var(--ink);font-weight:700}
+.card.c1{background:var(--ac);border-color:var(--ac);color:var(--ink)}.c1 p,.c1 .num{color:var(--ink)}
 .card.c1::after,.card.c3::after{background:var(--bone);-webkit-mask:url(img/iso-rosa.png) center/contain no-repeat;mask:url(img/iso-rosa.png) center/contain no-repeat}
-.card.c2{background:#fff;border-color:var(--pink);color:var(--ink)}.card.c2::after{background:url(img/iso-rosa.png) center/contain no-repeat;-webkit-mask:none;mask:none}
-.card.c3{background:var(--pink);border-color:var(--pink)}
-@media(max-width:860px){.nav .links{border-top-color:var(--pink)}}
+.card.c2{background:#fff;border-color:var(--ac);color:var(--ink)}.card.c2::after{background:url(img/iso-rosa.png) center/contain no-repeat;-webkit-mask:none;mask:none}
+.card.c3{background:var(--ac);border-color:var(--ac)}
+@media(max-width:860px){.nav .links{border-top-color:var(--ac)}}
 
 /* Isotipos de las tarjetas: solo imágenes de fondo (sin máscaras), para que funcionen también al abrir el archivo directamente */
 .card.c1::after,
@@ -1392,7 +1395,7 @@ body {
 .chk input {
   font: 400 16px var(--sans);
   padding: 12px 16px;
-  border: 1.5px solid var(--pink);
+  border: 1.5px solid var(--ac);
   border-radius: 14px;
   background: #fff;
   color: var(--ink);
@@ -1414,7 +1417,7 @@ body {
   display: none;
 }
 .chs {
-  background: var(--pink);
+  background: var(--ac);
   border-radius: 14px;
   padding: 12px 16px;
   font-weight: 700;
@@ -1429,7 +1432,7 @@ body {
   height: 64px;
   margin: 0 auto 16px;
   border-radius: 50%;
-  background: var(--pink);
+  background: var(--ac);
   display: grid;
   place-items: center;
   font-size: 30px;
@@ -1440,4 +1443,277 @@ body {
 }
 .done p {
   color: var(--stone);
+}
+
+/* ============================================================
+   TEMA BLANCO + ROSADO + AZUL
+   - Fondo de las páginas: blanco
+   - body.azul (Hombre, y Decants cuando se filtra Hombre):
+     el acento cambia de rosado a azul #101936
+   ============================================================ */
+body {
+  background: #fff;
+}
+.announce,
+.pagehead,
+.nav {
+  transition:
+    background-color 0.35s,
+    border-color 0.35s;
+}
+
+/* Logo: versión rosada por defecto, azul en el tema azul */
+.logo img.az {
+  display: none;
+}
+.azul .logo img.pk {
+  display: none;
+}
+.azul .logo img.az {
+  display: block;
+}
+
+/* ---------- Tema azul ---------- */
+body.azul {
+  --ac: var(--azul);
+}
+.azul .announce {
+  color: #fff;
+}
+.azul .cartbtn:hover {
+  background: var(--azul);
+  color: #fff;
+}
+.azul .pagehead,
+.azul .pagehead h1,
+.azul .pagehead p {
+  color: #fff;
+}
+.azul .pagehead .b1 {
+  background: #fff;
+  opacity: 0.1;
+}
+.azul .btn,
+.azul .btn.pk,
+.azul .p .btn.full {
+  background: var(--azul);
+  border-color: var(--azul);
+  color: #fff;
+}
+.azul .btn:hover,
+.azul .btn.pk:hover {
+  background: #26335e;
+  border-color: #26335e;
+}
+.azul .p .btn.full:hover {
+  background: #fff;
+  border-color: var(--azul);
+  color: var(--azul);
+}
+.azul .btn.line {
+  background: transparent;
+  border-color: var(--azul);
+  color: var(--azul);
+}
+.azul .btn.line:hover {
+  background: var(--azul);
+  color: #fff;
+}
+.azul .btn.lt {
+  background: transparent;
+  border-color: var(--azul);
+  color: var(--azul);
+}
+.azul .btn.lt:hover {
+  background: var(--azul);
+  color: #fff;
+}
+.azul .pill:hover,
+.azul .pill.on,
+.azul .pill.on:hover {
+  background: var(--azul);
+  border-color: var(--azul);
+  color: #fff;
+}
+.azul .pill:hover small,
+.azul .pill.on small {
+  color: #fff;
+}
+.azul .fv.on,
+.azul .bc,
+.azul .chs,
+.azul .done .ok {
+  background: var(--azul);
+  color: #fff;
+}
+.azul .step {
+  background: var(--azul);
+  border-color: var(--azul);
+  color: #fff;
+}
+.azul .step button {
+  color: #fff;
+}
+.azul .step button:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+.azul .links a.on {
+  text-decoration-color: var(--azul);
+}
+.azul .bp {
+  color: var(--azul);
+}
+
+/* ---------- Portada: el fondo es fijo (rosado); una ola de color recorre las letras del logo ---------- */
+.hero {
+  --hbg: #f8c7dc;
+  --hfg: #2b2b2b;
+  --hbtn: #fff;
+  --hblob: #fff;
+  background: var(--hbg);
+  color: var(--hfg);
+  transition:
+    background-color 0.9s ease,
+    color 0.9s ease;
+}
+.hero h1,
+.hero p {
+  color: var(--hfg);
+}
+.hero .blob {
+  background: var(--hblob);
+  opacity: 0.45;
+  transition: background-color 0.9s;
+}
+.hero .btn,
+.hero .btn.light {
+  background: var(--hbtn);
+  border-color: var(--hbtn);
+  color: #2b2b2b;
+  transition:
+    transform 0.15s,
+    background-color 0.9s,
+    border-color 0.9s;
+}
+.hero .btn:hover {
+  filter: brightness(0.97);
+}
+.hero .btn.line,
+.hero .btn.line:hover {
+  background: transparent;
+  border-color: var(--hfg);
+  color: var(--hfg);
+}
+.hero .btn.line:hover {
+  background: var(--hfg);
+  color: var(--hbg);
+}
+.bigs {
+  position: relative;
+  width: min(540px, 100%);
+  aspect-ratio: 900 / 397;
+  margin: 0 0 28px -6px;
+}
+.bigs img,
+.bigs canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.bigs canvas {
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.bigs.on canvas {
+  opacity: 1;
+}
+.bigs.on .base {
+  opacity: 0;
+}
+
+/* ---------- Tarjetas del inicio: Hombre azul · Mujer rosada · Decants blanca ---------- */
+.card.c1 {
+  background: var(--azul);
+  border-color: var(--azul);
+  color: #fff;
+}
+.card.c1 p,
+.card.c1 .num {
+  color: #fff;
+}
+.card.c1::after {
+  background: url(img/iso-crema.png) center/contain no-repeat;
+  -webkit-mask: none;
+  mask: none;
+}
+.card.c2 {
+  background: #f8c7dc;
+  border-color: #f8c7dc;
+  color: var(--ink);
+}
+.card.c2 p,
+.card.c2 .num {
+  color: var(--ink);
+}
+.card.c2::after {
+  background: url(img/iso-crema.png) center/contain no-repeat;
+  -webkit-mask: none;
+  mask: none;
+}
+.card.c3 {
+  background: #fff;
+  border: 2px solid #f8c7dc;
+  color: var(--ink);
+}
+.card.c3 p,
+.card.c3 .num {
+  color: var(--ink);
+}
+.card.c3::after {
+  background: url(img/iso-rosa.png) center/contain no-repeat;
+  -webkit-mask: none;
+  mask: none;
+}
+
+/* ---------- Decants: filtro Hombre / Mujer dentro del encabezado ---------- */
+.gen {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 22px;
+}
+.gen button {
+  font: 700 16px var(--sans);
+  padding: 10px 24px;
+  border-radius: 999px;
+  border: 2px solid currentColor;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    transform 0.15s;
+}
+.gen button:hover {
+  transform: translateY(-2px);
+}
+.gen button.on {
+  background: #fff;
+  border-color: #fff;
+  color: var(--ink);
+}
+.azul .gen button.on {
+  color: var(--azul);
+}
+@media (max-width: 560px) {
+  .bigs {
+    width: 92%;
+  }
+}
+
+/* Corazón de favoritos: gris con contraste suficiente sobre blanco */
+.fv {
+  color: #767676;
 }

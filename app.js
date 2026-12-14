@@ -1,19 +1,12 @@
 /* SUBLIVO · lógica del sitio: carrito, favoritos, filtros y barra inferior.
    Los productos vienen de products.js. Cambia WA por el número de WhatsApp de la tienda. */
-const WA = "573226267514"; // ← número de WhatsApp de la tienda (código país + número, sin +)
+const WA = "573000000000"; // ← número de WhatsApp de la tienda (código país + número, sin +)
 const P = window.PRODUCTS,
   $ = (s, r = document) => r.querySelector(s),
   $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const money = (n) => "$" + n.toLocaleString("es-CO"),
   esc = (s) =>
     String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-const slug = (s) =>
-  s
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
 const byId = Object.fromEntries(P.map((p) => [p.i, p]));
 let fav = {};
 try {
@@ -207,15 +200,15 @@ addEventListener("storage", (e) => {
     paint();
   }
 });
-// páginas de catálogo
+// ---- Páginas de catálogo: Hombre, Mujer y Decants ----
 const pg = document.body.dataset.page,
   grid = $("#grid");
 if (grid) {
-  const pool = pg == "marcas" ? P : P.filter((p) => p.g == pg);
-  let f = "",
+  const dec = pg == "decants"; // Decants muestra todos los perfumes y tiene el filtro Hombre / Mujer
+  let gen = dec ? "" : pg, // género activo ("" = todos)
+    f = "",
     q = "",
-    sort = "",
-    brand = pg == "marcas" ? decodeURIComponent(location.hash.slice(1)) : "";
+    sort = "";
   const flt = (p) =>
     !f ||
     (f == "fav"
@@ -225,62 +218,33 @@ if (grid) {
         : f == "b"
           ? p.p > 90000 && p.p <= 110000
           : p.p > 110000);
-  const brands = [...new Set(pool.map((p) => p.b))].sort((a, b) =>
-    a == "Otras marcas" ? 1 : b == "Otras marcas" ? -1 : a.localeCompare(b),
-  );
   const draw = () => {
-    let l = pool.filter(
-      (p) => (!q || (p.n + " " + p.b).toLowerCase().includes(q)) && (!brand || slug(p.b) == brand) && flt(p),
-    );
+    let l = P.filter((p) => (!gen || p.g == gen) && (!q || (p.n + " " + p.b).toLowerCase().includes(q)) && flt(p));
     if (sort == "asc") l = [...l].sort((a, b) => a.p - b.p);
     if (sort == "desc") l = [...l].sort((a, b) => b.p - a.p);
     $("#n").textContent = l.length + (l.length == 1 ? " perfume" : " perfumes");
-    if (pg == "marcas" && !brand && !sort) {
-      grid.className = "";
-      grid.innerHTML =
-        brands
-          .map((b) => {
-            const x = l.filter((p) => p.b == b);
-            return x.length
-              ? `<section class="brandsec"><h2>${esc(b)}</h2><div class="grid">${x.map(card).join("")}</div></section>`
-              : "";
-          })
-          .join("") || '<p class="empty">No encontramos ese perfume. Escríbenos y te ayudamos.</p>';
-    } else {
-      grid.className = "grid";
-      grid.innerHTML =
-        l.map(card).join("") || '<p class="empty">No encontramos ese perfume. Escríbenos y te ayudamos.</p>';
-    }
+    grid.className = "grid";
+    grid.innerHTML =
+      l.map(card).join("") ||
+      '<p class="empty">No encontramos ese perfume. Escríbenos y te ayudamos.</p>';
     paint();
   };
-  if (pg == "marcas") {
-    const pl = $("#pills");
-    const dp = () => {
-      pl.innerHTML =
-        `<button class="pill ${brand ? "" : "on"}" data-b="">Todas<small>${pool.length}</small></button>` +
-        brands
-          .map(
-            (b) =>
-              `<button class="pill ${slug(b) == brand ? "on" : ""}" data-b="${slug(b)}">${esc(b)}<small>${pool.filter((p) => p.b == b).length}</small></button>`,
-          )
-          .join("");
-    };
-    pl.onclick = (e) => {
-      const b = e.target.closest(".pill");
+  if (dec) {
+    // Filtro Hombre / Mujer: Hombre vuelve la sección azul, Mujer rosada.
+    // Tocar de nuevo el botón activo quita el filtro y se ven todos los perfumes.
+    const gb = $("#gen");
+    gb.onclick = (e) => {
+      const b = e.target.closest("button");
       if (!b) return;
-      brand = b.dataset.b;
-      history.replaceState(null, "", "#" + brand);
-      dp();
+      gen = gen == b.dataset.g ? "" : b.dataset.g;
+      $$("button", gb).forEach((x) => {
+        const on = x.dataset.g == gen;
+        x.classList.toggle("on", on);
+        x.setAttribute("aria-pressed", on);
+      });
+      document.body.classList.toggle("azul", gen == "hombre");
       draw();
-      const on = $(".pill.on", pl);
-      on && on.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
     };
-    addEventListener("hashchange", () => {
-      brand = decodeURIComponent(location.hash.slice(1));
-      dp();
-      draw();
-    });
-    dp();
   }
   $(".tools").insertAdjacentHTML("afterend", '<div class="pills" id="fp"></div>');
   const fp = $("#fp"),
@@ -319,3 +283,70 @@ if (grid) {
 // Cinta animada: repite el texto para que el desplazamiento no tenga cortes
 const mq = $("#marq");
 if (mq) mq.textContent = mq.textContent.repeat(12) + mq.textContent.repeat(12);
+
+// Portada: una ola de color (blanco, rosado, azul) recorre las letras del logo, como un carrusel.
+// Se dibuja en un canvas: las letras se pintan con un degradado que se desplaza de izquierda a derecha.
+const bigs = $(".bigs");
+if (bigs && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const cv = $("#wave"),
+    ctx = cv.getContext("2d"),
+    im = {};
+  const W = cv.width,
+    H = cv.height;
+  const mk = () => Object.assign(document.createElement("canvas"), { width: W, height: H });
+  const A = mk(), // contorno blanco (solo se ve donde las letras son rosadas)
+    B = mk(); // letras con la ola de color
+  const COLORS = ["255,252,233", "248,199,220", "16,25,54"]; // blanco, rosado, azul
+  const L = W * 1.1; // largo de un ciclo completo de colores
+  const SEG = 7; // segundos que tarda la ola en dar una vuelta
+  const grad = (c, x0, soloRosado) => {
+    const K = 3,
+      g = c.createLinearGradient(x0 - L, 0, x0 - L + K * L, 0);
+    for (let j = 0; j <= 3 * K; j++) {
+      const col = soloRosado ? `255,252,233,${j % 3 == 1 ? 1 : 0}` : COLORS[j % 3],
+        mid = j / (3 * K),
+        half = 0.13 / K;
+      g.addColorStop(Math.max(0, mid - half), `rgba(${soloRosado ? col : col + ",1"})`);
+      g.addColorStop(Math.min(1, mid + half), `rgba(${soloRosado ? col : col + ",1"})`);
+    }
+    return g;
+  };
+  const paint2 = (ms) => {
+    const x0 = (((ms / 1000) * L) / SEG) % L;
+    for (const [cnv, src, soloRosado] of [[A, "logo-contorno", true], [B, "logo-letras", false]]) {
+      const c = cnv.getContext("2d");
+      c.globalCompositeOperation = "source-over";
+      c.clearRect(0, 0, W, H);
+      c.drawImage(im[src], 0, 0);
+      c.globalCompositeOperation = "source-in";
+      c.fillStyle = grad(c, x0, soloRosado);
+      c.fillRect(0, 0, W, H);
+    }
+    ctx.clearRect(0, 0, W, H);
+    ctx.drawImage(A, 0, 0);
+    ctx.drawImage(B, 0, 0);
+    ctx.drawImage(im["logo-eslogan"], 0, 0);
+  };
+  let loaded = 0,
+    visible = true,
+    t0 = 0;
+  window.waveAt = paint2; // para pruebas
+  const loop = (ms) => {
+    if (visible) paint2(ms - t0);
+    requestAnimationFrame(loop);
+  };
+  ["logo-letras", "logo-contorno", "logo-eslogan"].forEach((n) => {
+    const i = new Image();
+    i.onload = () => {
+      im[n] = i;
+      if (++loaded == 3) {
+        bigs.classList.add("on");
+        t0 = performance.now();
+        requestAnimationFrame(loop);
+      }
+    };
+    i.src = `img/${n}.png`;
+  });
+  // No gastar batería cuando la portada no se ve
+  new IntersectionObserver((e) => (visible = e[0].isIntersecting)).observe(bigs);
+}
