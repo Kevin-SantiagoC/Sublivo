@@ -1564,12 +1564,12 @@ body.azul {
   color: var(--azul);
 }
 
-/* ---------- Portada: el fondo es fijo (rosado); una ola de color recorre las letras del logo ---------- */
+/* ---------- Portada: fondo blanco fijo; una ola de color recorre las letras del logo ---------- */
 .hero {
-  --hbg: #f8c7dc;
+  --hbg: #ffffff;
   --hfg: #2b2b2b;
-  --hbtn: #fff;
-  --hblob: #fff;
+  --hbtn: #f8c7dc;
+  --hblob: #f8c7dc;
   background: var(--hbg);
   color: var(--hfg);
   transition:
@@ -1582,7 +1582,7 @@ body.azul {
 }
 .hero .blob {
   background: var(--hblob);
-  opacity: 0.45;
+  opacity: 0.4;
   transition: background-color 0.9s;
 }
 .hero .btn,
@@ -1716,4 +1716,24 @@ body.azul {
 /* Corazón de favoritos: gris con contraste suficiente sobre blanco */
 .fv {
   color: #767676;
+}
+
+/* ---------- Enunciado bajo el título de cada catálogo ---------- */
+.lede {
+  max-width: 620px;
+  margin: 4px 0 14px;
+  font-size: 19px;
+  line-height: 1.35;
+  font-weight: 700;
+}
+.pagehead .lede {
+  color: var(--ink);
+}
+.azul .pagehead .lede {
+  color: #fff;
+}
+@media (max-width: 560px) {
+  .lede {
+    font-size: 17px;
+  }
 }

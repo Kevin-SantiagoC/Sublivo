@@ -16,6 +16,9 @@ let cart = {};
 try {
   cart = JSON.parse(localStorage.getItem("sublivo_cart") || "{}");
 } catch (e) {}
+// Si el carrito o los favoritos guardados tienen perfumes que ya no existen (por ejemplo, tarjetas que ahora se separaron), se quitan
+Object.keys(cart).forEach((i) => byId[i] || delete cart[i]);
+Object.keys(fav).forEach((i) => byId[i] || delete fav[i]);
 const save = () => {
   try {
     localStorage.setItem("sublivo_cart", JSON.stringify(cart));
@@ -294,32 +297,32 @@ if (bigs && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
   const W = cv.width,
     H = cv.height;
   const mk = () => Object.assign(document.createElement("canvas"), { width: W, height: H });
-  const A = mk(), // contorno blanco (solo se ve donde las letras son rosadas)
+  const A = mk(), // contorno rosado (solo se ve donde las letras son blancas)
     B = mk(); // letras con la ola de color
   const COLORS = ["255,252,233", "248,199,220", "16,25,54"]; // blanco, rosado, azul
   const L = W * 1.1; // largo de un ciclo completo de colores
   const SEG = 7; // segundos que tarda la ola en dar una vuelta
-  const grad = (c, x0, soloRosado) => {
+  const grad = (c, x0, soloBlanco) => {
     const K = 3,
       g = c.createLinearGradient(x0 - L, 0, x0 - L + K * L, 0);
     for (let j = 0; j <= 3 * K; j++) {
-      const col = soloRosado ? `255,252,233,${j % 3 == 1 ? 1 : 0}` : COLORS[j % 3],
+      const col = soloBlanco ? `248,199,220,${j % 3 == 0 ? 1 : 0}` : COLORS[j % 3],
         mid = j / (3 * K),
         half = 0.13 / K;
-      g.addColorStop(Math.max(0, mid - half), `rgba(${soloRosado ? col : col + ",1"})`);
-      g.addColorStop(Math.min(1, mid + half), `rgba(${soloRosado ? col : col + ",1"})`);
+      g.addColorStop(Math.max(0, mid - half), `rgba(${soloBlanco ? col : col + ",1"})`);
+      g.addColorStop(Math.min(1, mid + half), `rgba(${soloBlanco ? col : col + ",1"})`);
     }
     return g;
   };
   const paint2 = (ms) => {
     const x0 = (((ms / 1000) * L) / SEG) % L;
-    for (const [cnv, src, soloRosado] of [[A, "logo-contorno", true], [B, "logo-letras", false]]) {
+    for (const [cnv, src, soloBlanco] of [[A, "logo-contorno", true], [B, "logo-letras", false]]) {
       const c = cnv.getContext("2d");
       c.globalCompositeOperation = "source-over";
       c.clearRect(0, 0, W, H);
       c.drawImage(im[src], 0, 0);
       c.globalCompositeOperation = "source-in";
-      c.fillStyle = grad(c, x0, soloRosado);
+      c.fillStyle = grad(c, x0, soloBlanco);
       c.fillRect(0, 0, W, H);
     }
     ctx.clearRect(0, 0, W, H);
