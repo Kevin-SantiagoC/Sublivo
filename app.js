@@ -1,7 +1,46 @@
 /* SUBLIVO · lógica del sitio: carrito, favoritos, filtros y barra inferior.
    Los productos vienen de products.js. Cambia WA por el número de WhatsApp de la tienda. */
 const WA = "573000000000"; // ← número de WhatsApp de la tienda (código país + número, sin +)
-const P = window.PRODUCTS,
+// Vial de decant dibujado en SVG (el color de la tapa cambia con el tema: rosado o azul)
+const VIAL = { 5: [56, 118], 10: [66, 156], 15: [78, 196] }; // ancho y alto por tamaño
+const vialSVG = (ml, nombre, tapa = "var(--cap)") => {
+  const [w, h] = VIAL[ml],
+    capH = Math.round(h * 0.2),
+    by = capH + 7,
+    bh = h - by - 2,
+    lw = Math.round(w * 0.46),
+    lh = Math.round(bh * 0.66),
+    lx = (w - lw) / 2,
+    ly = by + Math.round(bh * 0.14),
+    fs = ml == 5 ? 7 : ml == 10 ? 8.5 : 10,
+    txt = nombre.toUpperCase(),
+    maxT = lh - 10,
+    nat = txt.length * fs * 0.66;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true">
+    <rect x="${w * 0.2}" y="0" width="${w * 0.6}" height="${capH}" rx="5" fill="${tapa}"/>
+    <rect x="${w * 0.26}" y="3" width="${w * 0.08}" height="${capH - 6}" rx="2" fill="#fff" opacity=".45"/>
+    <rect x="${w * 0.3}" y="${capH}" width="${w * 0.4}" height="7" fill="#eadde4"/>
+    <rect x="1.5" y="${by}" width="${w - 3}" height="${bh}" rx="8" fill="#fff" stroke="#eadde4" stroke-width="1.5"/>
+    <rect x="4" y="${by + bh * 0.3}" width="${w - 8}" height="${bh * 0.7 - 2.5}" rx="6" fill="#fcdfeb"/>
+    <rect x="${w * 0.13}" y="${by + 6}" width="${w * 0.08}" height="${bh - 14}" rx="3" fill="#fff" opacity=".7"/>
+    <rect x="${lx}" y="${ly}" width="${lw}" height="${lh}" rx="3" fill="#fff" stroke="#ecdfe5"/>
+    <text transform="translate(${w / 2 + fs * 0.35} ${ly + lh / 2}) rotate(-90)" text-anchor="middle" font-family="Champ, sans-serif" font-weight="700" font-size="${fs}" fill="#2b2b2b" ${nat > maxT ? `textLength="${maxT}" lengthAdjust="spacingAndGlyphs"` : ""}>${txt.replace(/&/g, "&amp;")}</text>
+  </svg>`;
+};
+const vialURI = (ml, nombre) => "data:image/svg+xml," + encodeURIComponent(vialSVG(ml, nombre, "#f8c7dc"));
+const DEC = window.DECANTS || [],
+  DEC_ML = [5, 10, 15];
+const decProds = DEC.flatMap((d) =>
+  DEC_ML.filter((ml) => d.precios[ml]).map((ml) => ({
+    i: `dec-${d.id}-${ml}`,
+    g: "decant",
+    n: `${d.n} · Decant ${ml} ml`,
+    b: d.b,
+    p: d.precios[ml],
+    img: vialURI(ml, d.n),
+  })),
+);
+const P = [...window.PRODUCTS, ...decProds],
   $ = (s, r = document) => r.querySelector(s),
   $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const money = (n) => "$" + n.toLocaleString("es-CO"),
@@ -31,7 +70,7 @@ const ctl = (i) =>
     ? `<div class="step"><button data-a="dec" data-i="${i}" aria-label="Quitar uno">−</button><span>${cart[i]}<em> en el carrito</em></span><button data-a="inc" data-i="${i}" aria-label="Agregar uno">+</button></div>`
     : `<button class="btn full" data-a="inc" data-i="${i}">Agregar</button>`;
 const card = (p) =>
-  `<article class="p"><div class="ph"><img loading="lazy" src="img/${p.i}.jpg" alt="${esc(p.n)} ${esc(p.b)}"><button class="fv ${fav[p.i] ? "on" : ""}" data-a="fav" data-i="${p.i}" aria-label="Agregar a favoritos">♥</button></div><div class="b"><div class="br">${esc(p.b)}</div><h3>${esc(p.n)}</h3>${p.x ? `<div class="x">${esc(p.x)}</div>` : ""}<div class="pr">${p.o ? `<s>Original ${money(p.o)}</s>` : ""}${money(p.p)}</div><div class="ctl" data-c="${p.i}">${ctl(p.i)}</div></div></article>`;
+  `<article class="p"><div class="ph"><img loading="lazy" src="${esc(p.img || "img/" + p.i + ".jpg")}" alt="${esc(p.n)} ${esc(p.b)}"><button class="fv ${fav[p.i] ? "on" : ""}" data-a="fav" data-i="${p.i}" aria-label="Agregar a favoritos">♥</button></div><div class="b"><div class="br">${esc(p.b)}</div><h3>${esc(p.n)}</h3>${p.x ? `<div class="x">${esc(p.x)}</div>` : ""}<div class="pr">${p.o ? `<s>Original ${money(p.o)}</s>` : ""}${money(p.p)}</div><div class="ctl" data-c="${p.i}">${ctl(p.i)}</div></div></article>`;
 // ---- Carrito (panel lateral) y datos de entrega ----
 let view = "cart"; // "cart" = lista de perfumes · "form" = datos de entrega · "done" = pedido enviado
 const FIELDS = [
@@ -118,7 +157,7 @@ function enviar() {
 }
 const item = (i) => {
   const p = byId[i];
-  return `<div class="it"><img src="img/${i}.jpg" alt=""><div><h4>${esc(p.n)}</h4><div class="br">${esc(p.b)} · ${money(p.p)}</div><div class="row"><div class="step"><button data-a="dec" data-i="${i}">−</button><span>${cart[i]}</span><button data-a="inc" data-i="${i}">+</button></div><b>${money(p.p * cart[i])}</b></div><button class="del" data-a="del" data-i="${i}">Quitar del carrito</button></div></div>`;
+  return `<div class="it"><img src="${esc(p.img || "img/" + i + ".jpg")}" alt=""><div><h4>${esc(p.n)}</h4><div class="br">${esc(p.b)} · ${money(p.p)}</div><div class="row"><div class="step"><button data-a="dec" data-i="${i}">−</button><span>${cart[i]}</span><button data-a="inc" data-i="${i}">+</button></div><b>${money(p.p * cart[i])}</b></div><button class="del" data-a="del" data-i="${i}">Quitar del carrito</button></div></div>`;
 };
 function paint() {
   $$("[data-c]").forEach((e) => (e.innerHTML = ctl(e.dataset.c)));
@@ -203,13 +242,12 @@ addEventListener("storage", (e) => {
     paint();
   }
 });
-// ---- Páginas de catálogo: Hombre, Mujer y Decants ----
+// ---- Páginas de catálogo: Hombre y Mujer ----
 const pg = document.body.dataset.page,
-  grid = $("#grid");
+  grid = $("#grid"),
+  dgrid = $("#decants");
 if (grid) {
-  const dec = pg == "decants"; // Decants muestra todos los perfumes y tiene el filtro Hombre / Mujer
-  let gen = dec ? "" : pg, // género activo ("" = todos)
-    f = "",
+  let f = "",
     q = "",
     sort = "";
   const flt = (p) =>
@@ -222,7 +260,7 @@ if (grid) {
           ? p.p > 90000 && p.p <= 110000
           : p.p > 110000);
   const draw = () => {
-    let l = P.filter((p) => (!gen || p.g == gen) && (!q || (p.n + " " + p.b).toLowerCase().includes(q)) && flt(p));
+    let l = P.filter((p) => p.g == pg && (!q || (p.n + " " + p.b).toLowerCase().includes(q)) && flt(p));
     if (sort == "asc") l = [...l].sort((a, b) => a.p - b.p);
     if (sort == "desc") l = [...l].sort((a, b) => b.p - a.p);
     $("#n").textContent = l.length + (l.length == 1 ? " perfume" : " perfumes");
@@ -232,23 +270,6 @@ if (grid) {
       '<p class="empty">No encontramos ese perfume. Escríbenos y te ayudamos.</p>';
     paint();
   };
-  if (dec) {
-    // Filtro Hombre / Mujer: Hombre vuelve la sección azul, Mujer rosada.
-    // Tocar de nuevo el botón activo quita el filtro y se ven todos los perfumes.
-    const gb = $("#gen");
-    gb.onclick = (e) => {
-      const b = e.target.closest("button");
-      if (!b) return;
-      gen = gen == b.dataset.g ? "" : b.dataset.g;
-      $$("button", gb).forEach((x) => {
-        const on = x.dataset.g == gen;
-        x.classList.toggle("on", on);
-        x.setAttribute("aria-pressed", on);
-      });
-      document.body.classList.toggle("azul", gen == "hombre");
-      draw();
-    };
-  }
   $(".tools").insertAdjacentHTML("afterend", '<div class="pills" id="fp"></div>');
   const fp = $("#fp"),
     FL = [
@@ -281,6 +302,63 @@ if (grid) {
     draw();
   };
   draw();
+} else if (dgrid) {
+  // ---- Decants: elige el tamaño (5, 10 o 15 ml) y agrégalo al carrito ----
+  let gen = ""; // filtro Hombre / Mujer ("" = todos)
+  const elegido = {}; // tamaño elegido por cada perfume
+  const mls = (d) => DEC_ML.filter((ml) => d.precios[ml]);
+  const idDec = (d) => `dec-${d.id}-${elegido[d.id] || mls(d)[0]}`;
+  const dcard = (d) => {
+    const ml0 = elegido[d.id] || (elegido[d.id] = mls(d)[0]);
+    return `<article class="dc" data-d="${d.id}">
+      <p class="dc-top">Decants · elige tu tamaño</p>
+      <div class="vials" role="radiogroup" aria-label="Tamaño del decant de ${esc(d.n)}">${mls(d)
+        .map(
+          (ml) =>
+            `<button class="vial ${ml == ml0 ? "on" : ""}" role="radio" aria-checked="${ml == ml0}" data-d="${d.id}" data-ml="${ml}"><span class="art">${vialSVG(ml, d.n)}</span><span class="ml">${ml} ml</span><span class="pr">${money(d.precios[ml])}</span></button>`,
+        )
+        .join("")}</div>
+      <div class="dc-info"><p class="br">${esc(d.b)}</p><h3>${esc(d.n)}</h3></div>
+      <div class="ctl" data-c="${idDec(d)}">${ctl(idDec(d))}</div>
+    </article>`;
+  };
+  const drawD = () => {
+    const l = DEC.filter((d) => !gen || d.g == gen);
+    $("#n").textContent = l.length + (l.length == 1 ? " perfume en decants" : " perfumes en decants");
+    dgrid.innerHTML =
+      l.map(dcard).join("") +
+      `<div class="dc soon"><p class="dc-top">Muy pronto</p><h3>${gen ? "Más decants de " + gen : "Más perfumes en decants"}</h3><p>¿Buscas uno en especial? Escríbenos y te contamos si lo tenemos.</p></div>`;
+    paint();
+  };
+  dgrid.onclick = (e) => {
+    const v = e.target.closest(".vial");
+    if (!v) return;
+    const d = DEC.find((x) => x.id == v.dataset.d),
+      card = v.closest(".dc");
+    elegido[d.id] = +v.dataset.ml;
+    $$(".vial", card).forEach((x) => {
+      x.classList.toggle("on", x == v);
+      x.setAttribute("aria-checked", x == v);
+    });
+    const c = $(".ctl", card);
+    c.dataset.c = idDec(d);
+    c.innerHTML = ctl(idDec(d));
+  };
+  // Filtro Hombre / Mujer: Hombre vuelve la sección azul, Mujer rosada. Tocar otra vez el botón activo quita el filtro.
+  const gb = $("#gen");
+  gb.onclick = (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    gen = gen == b.dataset.g ? "" : b.dataset.g;
+    $$("button", gb).forEach((x) => {
+      const on = x.dataset.g == gen;
+      x.classList.toggle("on", on);
+      x.setAttribute("aria-pressed", on);
+    });
+    document.body.classList.toggle("azul", gen == "hombre");
+    drawD();
+  };
+  drawD();
 } else paint();
 
 // Cinta animada: repite el texto para que el desplazamiento no tenga cortes

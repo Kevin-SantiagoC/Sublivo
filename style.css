@@ -1737,3 +1737,133 @@ body.azul {
     font-size: 17px;
   }
 }
+
+/* ============================================================
+   DECANTS: tarjeta con selector de tamaño (5, 10 y 15 ml)
+   La tapa del frasco usa el color de acento: rosado, o azul en el tema Hombre
+   ============================================================ */
+.dgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr));
+  gap: 24px;
+  padding-bottom: 8px;
+}
+.dc {
+  --cap: var(--ac);
+  background: #fff;
+  border: 2px solid var(--ac);
+  border-radius: 26px;
+  padding: 26px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  text-align: center;
+}
+.dc-top {
+  font-size: 12px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--stone);
+  font-weight: 700;
+}
+.vials {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 10px;
+  padding-top: 6px;
+}
+.vials::before {
+  content: "";
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  bottom: 62px;
+  height: 30px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--ac), transparent);
+  opacity: 0.55;
+}
+.vial {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  background: none;
+  border: 0;
+  padding: 6px 8px 4px;
+  border-radius: 18px;
+  cursor: pointer;
+  font: inherit;
+  color: var(--ink);
+}
+.vial .art {
+  display: flex;
+  align-items: flex-end;
+  height: 200px;
+  transition: transform 0.25s;
+}
+.vial:hover .art {
+  transform: translateY(-4px);
+}
+.vial.on .art {
+  transform: translateY(-8px);
+}
+.vial .ml {
+  font-size: 17px;
+  font-weight: 700;
+}
+.vial .pr {
+  font-size: 15px;
+  color: var(--stone);
+  padding: 3px 11px;
+  border-radius: 999px;
+  transition: background-color 0.2s;
+}
+.vial.on .pr {
+  background: var(--ac);
+  color: var(--ink);
+  font-weight: 700;
+}
+.azul .vial.on .pr {
+  color: #fff;
+}
+.vial:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.dc-info .br {
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--stone);
+}
+.dc-info h3 {
+  font-size: 34px;
+  margin-top: 2px;
+}
+.dc .ctl {
+  margin-top: auto;
+}
+.dc.soon {
+  border-style: dashed;
+  justify-content: center;
+  align-items: center;
+  min-height: 300px;
+}
+.dc.soon h3 {
+  font-size: 28px;
+}
+.dc.soon p:last-child {
+  color: var(--stone);
+  max-width: 260px;
+}
+@media (max-width: 380px) {
+  .vials {
+    gap: 2px;
+  }
+  .vial {
+    padding: 6px 4px;
+  }
+}

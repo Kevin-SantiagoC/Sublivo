@@ -35,24 +35,16 @@
         <img class="wm" src="img/iso-crema.png" alt="" />
         <h1>Decants</h1>
         <p class="lede">Perfumes 100&nbsp;% originales, empacados en decants.</p>
-        <p id="n">150 perfumes</p>
+        <p id="n"></p>
         <div class="gen" id="gen" role="group" aria-label="Filtrar por género">
           <button data-g="hombre" aria-pressed="false">Hombre</button>
           <button data-g="mujer" aria-pressed="false">Mujer</button>
         </div>
       </div>
     </header>
-    <!-- Catálogo de perfumes -->
+    <!-- Decants: cada tarjeta tiene su selector de tamaño (se dibuja con app.js) -->
     <main class="wrap">
-      <div class="tools">
-        <input id="q" type="search" placeholder="Buscar perfume o marca" aria-label="Buscar" />
-        <select id="s" aria-label="Ordenar">
-          <option value="">Orden del catálogo</option>
-          <option value="asc">Precio: menor a mayor</option>
-          <option value="desc">Precio: mayor a menor</option>
-        </select>
-      </div>
-      <div id="grid"></div>
+      <div id="decants" class="dgrid"></div>
     </main>
     <!-- Pie de página -->
     <footer class="foot">
@@ -72,6 +64,7 @@
     </footer>
     <!-- Scripts: catálogo de productos y lógica del carrito -->
     <script src="products.js"></script>
+    <script src="decants.js"></script>
     <script src="app.js"></script>
   </body>
 </html>
