@@ -197,6 +197,13 @@ document.addEventListener("click", (e) => {
     if (window.fk == "fav") window.redraw();
     return;
   }
+  if (a == "dv") {
+    const ph = t.closest(".ph"),
+      on = ph.classList.toggle("show");
+    t.textContent = on ? "Ver frasco" : "Ver decants";
+    t.setAttribute("aria-expanded", on);
+    return;
+  }
   if (a == "inc") cart[i] = (cart[i] || 0) + 1;
   if (a == "dec") {
     cart[i] = (cart[i] || 0) - 1;
@@ -308,18 +315,49 @@ if (grid) {
   const elegido = {}; // tamaño elegido por cada perfume
   const mls = (d) => DEC_ML.filter((ml) => d.precios[ml]);
   const idDec = (d) => `dec-${d.id}-${elegido[d.id] || mls(d)[0]}`;
+  // Foto del frasco: por el campo "foto" o por el perfume con el mismo nombre y género en el catálogo
+  const norm = (t) => String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+  const porNombre = {};
+  window.PRODUCTS.forEach((p) => (porNombre[norm(p.n) + "|" + p.g] = p));
+  const fotoDe = (d) => {
+    const p = d.foto ? window.PRODUCTS.find((x) => x.i == d.foto) : porNombre[norm(d.n) + "|" + d.g];
+    return p ? p.img || "img/" + p.i + ".jpg" : "";
+  };
+  const hay = (d, ml) => typeof d.precios[ml] == "number";
+  const resumen = (d) => {
+    const ml = elegido[d.id];
+    return hay(d, ml) ? `Decant ${ml} ml · ${money(d.precios[ml])}` : "Agotado";
+  };
+  const vialBtn = (d, ml, ml0, cls) =>
+    `<button class="${cls} ${ml == ml0 ? "on" : ""}" type="button" role="radio" aria-checked="${ml == ml0}" data-d="${d.id}" data-ml="${ml}"><span class="art">${vialSVG(ml, d.n)}</span><span class="ml">${ml} ml</span><span class="pr">${hay(d, ml) ? money(d.precios[ml]) : "Agotado"}</span></button>`;
+  const dctl = (d) =>
+    mls(d).some((ml) => hay(d, ml)) && hay(d, elegido[d.id])
+      ? `<div class="ctl" data-c="${idDec(d)}">${ctl(idDec(d))}</div>`
+      : `<div class="ctl"><button class="btn full" type="button" disabled>Agotado</button></div>`;
   const dcard = (d) => {
-    const ml0 = elegido[d.id] || (elegido[d.id] = mls(d)[0]);
+    const ml0 = elegido[d.id] || (elegido[d.id] = mls(d).find((ml) => hay(d, ml)) || mls(d)[0]),
+      foto = fotoDe(d),
+      info = `<div class="dc-info"><p class="br">${esc(d.b)}</p><h3>${esc(d.n)}</h3>${foto ? `<p class="dc-sel">${resumen(d)}</p>` : ""}</div>`;
+    if (foto)
+      // Con foto: se ve el frasco de la loción; al pasar el mouse (o con el botón en celular) aparecen los decants
+      return `<article class="dc has-photo" data-d="${d.id}">
+      <div class="ph has-dec"><img loading="lazy" src="${esc(foto)}" alt="${esc(d.n)} ${esc(d.b)}">
+        <div class="dv"><p class="dv-top">Decants · elige tu tamaño</p><div class="dv-row" role="radiogroup" aria-label="Tamaño del decant de ${esc(d.n)}">${mls(d)
+          .map((ml) => vialBtn(d, ml, ml0, "dv-v"))
+          .join("")}</div></div>
+        <button class="dvt" type="button" data-a="dv" aria-expanded="false">Ver decants</button>
+      </div>
+      ${info}
+      ${dctl(d)}
+    </article>`;
+    // Sin foto del frasco: se muestran los decants directo
     return `<article class="dc" data-d="${d.id}">
       <p class="dc-top">Decants · elige tu tamaño</p>
       <div class="vials" role="radiogroup" aria-label="Tamaño del decant de ${esc(d.n)}">${mls(d)
-        .map(
-          (ml) =>
-            `<button class="vial ${ml == ml0 ? "on" : ""}" role="radio" aria-checked="${ml == ml0}" data-d="${d.id}" data-ml="${ml}"><span class="art">${vialSVG(ml, d.n)}</span><span class="ml">${ml} ml</span><span class="pr">${money(d.precios[ml])}</span></button>`,
-        )
+        .map((ml) => vialBtn(d, ml, ml0, "vial"))
         .join("")}</div>
-      <div class="dc-info"><p class="br">${esc(d.b)}</p><h3>${esc(d.n)}</h3></div>
-      <div class="ctl" data-c="${idDec(d)}">${ctl(idDec(d))}</div>
+      ${info}
+      ${dctl(d)}
     </article>`;
   };
   const drawD = () => {
@@ -331,18 +369,25 @@ if (grid) {
     paint();
   };
   dgrid.onclick = (e) => {
-    const v = e.target.closest(".vial");
+    const v = e.target.closest(".vial, .dv-v");
     if (!v) return;
     const d = DEC.find((x) => x.id == v.dataset.d),
       card = v.closest(".dc");
     elegido[d.id] = +v.dataset.ml;
-    $$(".vial", card).forEach((x) => {
+    $$(".vial, .dv-v", card).forEach((x) => {
       x.classList.toggle("on", x == v);
       x.setAttribute("aria-checked", x == v);
     });
     const c = $(".ctl", card);
-    c.dataset.c = idDec(d);
-    c.innerHTML = ctl(idDec(d));
+    c.outerHTML = dctl(d);
+    const sel = $(".dc-sel", card);
+    if (sel) sel.textContent = resumen(d);
+    card.querySelector(".ph")?.classList.remove("show");
+    const t = $(".dvt", card);
+    if (t) {
+      t.textContent = "Ver decants";
+      t.setAttribute("aria-expanded", "false");
+    }
   };
   // Filtro Hombre / Mujer: Hombre vuelve la sección azul, Mujer rosada. Tocar otra vez el botón activo quita el filtro.
   const gb = $("#gen");

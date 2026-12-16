@@ -1867,3 +1867,232 @@ body.azul {
     padding: 6px 4px;
   }
 }
+
+/* ============================================================
+   EFECTO DECANTS EN LA PÁGINA DE DECANTS
+   Se ve el frasco de la loción; al pasar el mouse el frasco se cambia por los
+   decants de 5, 10 y 15 ml. En celular se alterna con el botón "Ver decants".
+   Tocar un decant lo elige y abajo se agrega al carrito.
+   ============================================================ */
+.ph {
+  container-type: inline-size; /* para que los frascos escalen con el ancho de la tarjeta */
+}
+.ph .fv {
+  z-index: 4;
+}
+.dv {
+  --cap: var(--ac);
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3cqw;
+  padding: 8cqw 3cqw 10cqw;
+  background: #fff;
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(0.98);
+  transition:
+    opacity 0.25s,
+    transform 0.25s,
+    visibility 0s 0.25s;
+}
+.dv-top {
+  font-size: clamp(9px, 3.2cqw, 12px);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--stone);
+  font-weight: 700;
+  text-align: center;
+}
+.dv-row {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2cqw;
+}
+.dv-row::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 12cqw;
+  height: 8cqw;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--ac), transparent);
+  opacity: 0.55;
+}
+.dv-v {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 1px;
+  background: none;
+  border: 0;
+  padding: 0 1cqw;
+  font: inherit;
+  color: var(--ink);
+  cursor: pointer;
+}
+.dv-v .art {
+  display: flex;
+  align-items: flex-end;
+  transition: transform 0.25s;
+}
+/* tamaño de cada frasco según su ancho (56 / 66 / 78) */
+.dv-v .art svg {
+  height: auto;
+  width: 21cqw;
+}
+.dv-v:nth-child(2) .art svg {
+  width: 25cqw;
+}
+.dv-v:nth-child(3) .art svg {
+  width: 29cqw;
+}
+.dv-v:hover:not(:disabled) .art,
+.dv-v:focus-visible .art {
+  transform: translateY(-4px);
+}
+.dv-v .ml {
+  font-size: clamp(11px, 4.6cqw, 16px);
+  font-weight: 700;
+}
+.dv-v .pr {
+  font-size: clamp(10px, 4cqw, 14px);
+  color: var(--stone);
+  padding: 2px 8px;
+  border-radius: 999px;
+  transition: background-color 0.2s;
+  white-space: nowrap;
+}
+.dv-v:hover:not(:disabled) .pr {
+  background: var(--ac);
+  color: var(--ink);
+  font-weight: 700;
+}
+.azul .dv-v:hover:not(:disabled) .pr {
+  color: #fff;
+}
+.dv-v:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+.dv-v:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+  border-radius: 12px;
+}
+/* Mostrar los decants: hover (mouse), foco de teclado o botón (celular) */
+.ph.show .dv,
+.ph.has-dec:focus-within .dv {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+@media (hover: hover) {
+  .ph.has-dec:hover .dv {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition-delay: 0s;
+  }
+  .dvt {
+    display: none;
+  }
+}
+/* Botón para alternar en pantallas táctiles (sin hover) */
+.dvt {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  z-index: 4;
+  height: 38px; /* misma altura que el corazón */
+  border: 0;
+  border-radius: 999px;
+  padding: 0 14px;
+  font: 700 12px/1 var(--sans);
+  letter-spacing: 0.04em;
+  background: var(--ink);
+  color: var(--ac);
+  cursor: pointer;
+}
+@media (prefers-reduced-motion: reduce) {
+  .dv,
+  .dv-v .art {
+    transition: none;
+  }
+}
+
+/* Pantallas táctiles y tarjetas estrechas: el botón ocupa la parte de arriba, así que se quita el título y se achican los frascos */
+@media (hover: none) {
+  .dv {
+    padding: 15cqw 3cqw 3cqw;
+    justify-content: flex-end;
+  }
+  .dv-top {
+    display: none;
+  }
+}
+@container (max-width: 230px) {
+  .dv-v .art svg {
+    width: 18cqw;
+  }
+  .dv-v:nth-child(2) .art svg {
+    width: 21cqw;
+  }
+  .dv-v:nth-child(3) .art svg {
+    width: 24cqw;
+  }
+  .dv-row::before {
+    bottom: 14cqw;
+  }
+}
+
+.dc.has-photo {
+  padding: 14px 14px 22px;
+}
+.dc.has-photo .ph {
+  border-radius: 18px;
+  overflow: hidden;
+}
+.dc.has-photo .ph img {
+  display: block;
+  aspect-ratio: 1;
+  object-fit: cover;
+  width: 100%;
+  background: var(--bone);
+}
+.dc.has-photo .dc-info,
+.dc.has-photo .ctl {
+  padding: 0 8px;
+}
+.dc.has-photo .dc-info h3 {
+  font-size: 30px;
+}
+.dc-sel {
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--stone);
+}
+.dv-v.on .pr {
+  background: var(--ac);
+  color: var(--ink);
+  font-weight: 700;
+}
+.azul .dv-v.on .pr {
+  color: #fff;
+}
+.dv-v.on .art {
+  transform: translateY(-6px);
+}
+.dc .btn.full:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}

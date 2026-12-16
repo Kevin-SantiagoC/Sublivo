@@ -1,12 +1,14 @@
 /* Decants: perfumes originales en frascos de 5, 10 y 15 ml.
    Para agregar uno nuevo, copia una línea del listado y cambia sus datos:
    id (sin espacios ni tildes), n = nombre, b = marca, g = "hombre" o "mujer",
-   precios = valor en pesos de cada tamaño (si un tamaño no existe, bórralo). */
+   precios = valor en pesos de cada tamaño (si un tamaño no existe, bórralo),
+   foto = (opcional) id de la foto del frasco en img/, por ejemplo "h01". Si no la pones, se busca
+   sola el perfume con el mismo nombre en Hombre/Mujer; si no hay, se muestran los decants directo. */
 window.DECANTS = [
   { id: "tommy-girl", n: "Tommy Girl", b: "Tommy Hilfiger", g: "mujer", precios: { 5: 22000, 10: 39000, 15: 56000 }},
   { id: "Yara-elixir", n: "Yara Elixir", b: "Lattafa", g: "mujer", precios: { 5: 18000, 10: 32000, 15: 45000 } },
   { id: "Yum-yum", n: "Yum Yum", b: "Lattafa", g: "mujer", precios: { 5: 25000, 10: 46000, 15: 65000 } },
-  { id: "9 AM Pour Femme", n: "9 AM Pour Femme", b: "Afnan", g: "mujer", precios: { 5: "agotado", 10: "agotado", 15: "agotado" } },
+  { id: "9 AM Pour Femme", n: "9 AM Pour Femme", b: "Afnan", g: "mujer", foto: "m55", precios: { 5: "agotado", 10: "agotado", 15: "agotado" } },
   { id: "Eclaire-Lataffa", n: "Eclaire Lataffa", b: "Lattafa", g: "mujer", precios: { 5: 20000, 10: 37000, 15: 55000 } },
   { id: "Haya", n: "Haya", b: "Lattafa", g: "mujer", precios: { 5: 17000, 10: 31000, 15: 42000 } },
   { id: "Light Blue Pour Femme", n: "Light Blue Pour Femme", b: "Dolce & Gabbana", g: "mujer", precios: { 5: 27000, 10: 53000, 15: 69000 } },
@@ -41,8 +43,8 @@ window.DECANTS = [
   { id: "Light Blue Pour Homme", n: "Light Blue Pour Homme", b: "Dolce & Gabbana", g: "hombre", precios: { 5: 25000, 10: 48000, 15: 71000 } },
   { id: "Nautica Voyage", n: "Nautica Voyage", b: "Nautica", g: "hombre", precios: { 5: 12000, 10: 22000, 15: 31000 } },
   { id: "Odyssey Aqua", n: "Odyssey Aqua", b: "Armaf", g: "hombre", precios: { 5: 19000, 10: 36000, 15: 48000 } },
-  { id: "Odyssey Mandarin Sky", n: "Odyssey Mandarin Sky", b: "Armaf", g: "hombre", precios: { 5: 17000, 10: 32000, 15: 44000 } },
-  { id: "Odyssey Mandarin Sky Elixir", n: "Odyssey Mandarin Sky Elixir", b: "Armaf", g: "hombre", precios: { 5: 20000, 10: 38000, 15: 52000 } },
+  { id: "Odyssey Mandarin Sky", n: "Odyssey Mandarin Sky", b: "Armaf", g: "hombre", foto: "h43", precios: { 5: 17000, 10: 32000, 15: 44000 } },
+  { id: "Odyssey Mandarin Sky Elixir", n: "Odyssey Mandarin Sky Elixir", b: "Armaf", g: "hombre", foto: "h42", precios: { 5: 20000, 10: 38000, 15: 52000 } },
   { id: "L'Eau d'Issey Pour Homme", n: "L'Eau d'Issey Pour Homme", b: "Issey Miyake", g: "hombre", precios: { 5: 20000, 10: 38000, 15: 55000 } },
   { id: "Rare Reef", n: "Rare Reef", b: "Armaf", g: "hombre", precios: { 5: 18000, 10: 33000, 15: 46000 } },
   { id: "Rome Extradose Bharara", n: "Rome Extradose Bharara", b: "Baharara", g: "hombre", precios: { 5: 20000, 10: 36000, 15: 54000 } },
