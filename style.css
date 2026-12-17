@@ -2096,3 +2096,38 @@ body.azul {
   opacity: 0.45;
   cursor: not-allowed;
 }
+
+/* Pastillas de tamaño (5 / 10 / 15 ml) abajo de cada tarjeta de Decants */
+.dsz {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin: 4px 0 14px;
+  padding: 0 8px;
+}
+.dsz .pill {
+  min-width: 64px;
+  padding: 9px 14px;
+}
+.dsz .pill:hover:not(:disabled):not(.on) {
+  border-color: var(--ink);
+}
+.dsz .pill:disabled {
+  opacity: 0.4;
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+.dc .dsz .pill {
+  background: #fff !important;
+  color: var(--ink) !important;
+  border: 1px solid #d9d6dc !important;
+}
+.dc .dsz .pill.on,
+.dc .dsz .pill.on:hover {
+  background: #1d2540 !important;
+  color: #fff !important;
+  border-color: #1d2540 !important;
+}
+.dc .dsz .pill:hover:not(:disabled):not(.on) {
+  border-color: #1d2540 !important;
+}

@@ -3,7 +3,15 @@
 const WA = "573000000000"; // ← número de WhatsApp de la tienda (código país + número, sin +)
 // Vial de decant dibujado en SVG (el color de la tapa cambia con el tema: rosado o azul)
 const VIAL = { 5: [56, 118], 10: [66, 156], 15: [78, 196] }; // ancho y alto por tamaño
-const vialSVG = (ml, nombre, tapa = "var(--cap)") => {
+// Color del decant: d.color = líquido, d.tapa = tapa (si falta, el mismo color más oscuro)
+const oscuro = (hex, t) => "#" + [1, 3, 5].map((i) => Math.round(parseInt(hex.slice(i, i + 2), 16) * (1 - t)).toString(16).padStart(2, "0")).join("");
+const coloresDe = (d) =>
+  d && /^#[0-9a-f]{6}$/i.test(d.color || "")
+    ? { liq: d.color, cap: d.tapa || oscuro(d.color, 0.18) }
+    : d && d.g == "hombre"
+      ? { liq: "#c9daf0", cap: "#7f9cc4" }
+      : {};
+const vialSVG = (ml, nombre, tapa = "var(--cap)", liq = "#fcdfeb") => {
   const [w, h] = VIAL[ml],
     capH = Math.round(h * 0.2),
     by = capH + 7,
@@ -21,13 +29,16 @@ const vialSVG = (ml, nombre, tapa = "var(--cap)") => {
     <rect x="${w * 0.26}" y="3" width="${w * 0.08}" height="${capH - 6}" rx="2" fill="#fff" opacity=".45"/>
     <rect x="${w * 0.3}" y="${capH}" width="${w * 0.4}" height="7" fill="#eadde4"/>
     <rect x="1.5" y="${by}" width="${w - 3}" height="${bh}" rx="8" fill="#fff" stroke="#eadde4" stroke-width="1.5"/>
-    <rect x="4" y="${by + bh * 0.3}" width="${w - 8}" height="${bh * 0.7 - 2.5}" rx="6" fill="#fcdfeb"/>
+    <rect x="4" y="${by + bh * 0.3}" width="${w - 8}" height="${bh * 0.7 - 2.5}" rx="6" fill="${liq}"/>
     <rect x="${w * 0.13}" y="${by + 6}" width="${w * 0.08}" height="${bh - 14}" rx="3" fill="#fff" opacity=".7"/>
     <rect x="${lx}" y="${ly}" width="${lw}" height="${lh}" rx="3" fill="#fff" stroke="#ecdfe5"/>
     <text transform="translate(${w / 2 + fs * 0.35} ${ly + lh / 2}) rotate(-90)" text-anchor="middle" font-family="Champ, sans-serif" font-weight="700" font-size="${fs}" fill="#2b2b2b" ${nat > maxT ? `textLength="${maxT}" lengthAdjust="spacingAndGlyphs"` : ""}>${txt.replace(/&/g, "&amp;")}</text>
   </svg>`;
 };
-const vialURI = (ml, nombre) => "data:image/svg+xml," + encodeURIComponent(vialSVG(ml, nombre, "#f8c7dc"));
+const vialURI = (ml, nombre, d) => {
+  const c = coloresDe(d);
+  return "data:image/svg+xml," + encodeURIComponent(vialSVG(ml, nombre, c.cap || "#f8c7dc", c.liq));
+};
 const DEC = window.DECANTS || [],
   DEC_ML = [5, 10, 15];
 const decProds = DEC.flatMap((d) =>
@@ -37,7 +48,7 @@ const decProds = DEC.flatMap((d) =>
     n: `${d.n} · Decant ${ml} ml`,
     b: d.b,
     p: d.precios[ml],
-    img: vialURI(ml, d.n),
+    img: vialURI(ml, d.n, d),
   })),
 );
 const P = [...window.PRODUCTS, ...decProds],
@@ -329,7 +340,11 @@ if (grid) {
     return hay(d, ml) ? `Decant ${ml} ml · ${money(d.precios[ml])}` : "Agotado";
   };
   const vialBtn = (d, ml, ml0, cls) =>
-    `<button class="${cls} ${ml == ml0 ? "on" : ""}" type="button" role="radio" aria-checked="${ml == ml0}" data-d="${d.id}" data-ml="${ml}"><span class="art">${vialSVG(ml, d.n)}</span><span class="ml">${ml} ml</span><span class="pr">${hay(d, ml) ? money(d.precios[ml]) : "Agotado"}</span></button>`;
+    `<button class="${cls} ${ml == ml0 ? "on" : ""}" type="button" role="radio" aria-checked="${ml == ml0}" data-d="${d.id}" data-ml="${ml}"><span class="art">${vialSVG(ml, d.n, coloresDe(d).cap, coloresDe(d).liq)}</span><span class="ml">${ml} ml</span><span class="pr">${hay(d, ml) ? money(d.precios[ml]) : "Agotado"}</span></button>`;
+  const pastillas = (d, ml0) =>
+    `<div class="dsz" role="radiogroup" aria-label="Tamaño del decant de ${esc(d.n)}">${mls(d)
+      .map((ml) => `<button class="pill dsz-b ${ml == ml0 ? "on" : ""}" type="button" role="radio" aria-checked="${ml == ml0}" data-d="${d.id}" data-ml="${ml}" ${hay(d, ml) ? "" : 'disabled title="Agotado"'}>${ml} ml</button>`)
+      .join("")}</div>`;
   const dctl = (d) =>
     mls(d).some((ml) => hay(d, ml)) && hay(d, elegido[d.id])
       ? `<div class="ctl" data-c="${idDec(d)}">${ctl(idDec(d))}</div>`
@@ -348,6 +363,7 @@ if (grid) {
         <button class="dvt" type="button" data-a="dv" aria-expanded="false">Ver decants</button>
       </div>
       ${info}
+      ${pastillas(d, ml0)}
       ${dctl(d)}
     </article>`;
     // Sin foto del frasco: se muestran los decants directo
@@ -357,6 +373,7 @@ if (grid) {
         .map((ml) => vialBtn(d, ml, ml0, "vial"))
         .join("")}</div>
       ${info}
+      ${pastillas(d, ml0)}
       ${dctl(d)}
     </article>`;
   };
@@ -369,14 +386,15 @@ if (grid) {
     paint();
   };
   dgrid.onclick = (e) => {
-    const v = e.target.closest(".vial, .dv-v");
+    const v = e.target.closest(".vial, .dv-v, .dsz-b");
     if (!v) return;
     const d = DEC.find((x) => x.id == v.dataset.d),
       card = v.closest(".dc");
     elegido[d.id] = +v.dataset.ml;
-    $$(".vial, .dv-v", card).forEach((x) => {
-      x.classList.toggle("on", x == v);
-      x.setAttribute("aria-checked", x == v);
+    $$(".vial, .dv-v, .dsz-b", card).forEach((x) => {
+      const on = x.dataset.ml == v.dataset.ml;
+      x.classList.toggle("on", on);
+      x.setAttribute("aria-checked", on);
     });
     const c = $(".ctl", card);
     c.outerHTML = dctl(d);
