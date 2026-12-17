@@ -2131,3 +2131,11 @@ body.azul {
 .dc .dsz .pill:hover:not(:disabled):not(.on) {
   border-color: #1d2540 !important;
 }
+
+/* Fotos propias de los decants: se ven completas (sin recortar) sobre fondo claro */
+.dc.has-photo .ph.ph-fit img {
+  object-fit: contain;
+  background: #f2f0ed;
+  padding: 10px 0;
+  box-sizing: border-box;
+}

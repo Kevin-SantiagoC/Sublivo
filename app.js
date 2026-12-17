@@ -331,6 +331,7 @@ if (grid) {
   const porNombre = {};
   window.PRODUCTS.forEach((p) => (porNombre[norm(p.n) + "|" + p.g] = p));
   const fotoDe = (d) => {
+    if (d.img) return d.img;
     const p = d.foto ? window.PRODUCTS.find((x) => x.i == d.foto) : porNombre[norm(d.n) + "|" + d.g];
     return p ? p.img || "img/" + p.i + ".jpg" : "";
   };
@@ -356,7 +357,7 @@ if (grid) {
     if (foto)
       // Con foto: se ve el frasco de la loción; al pasar el mouse (o con el botón en celular) aparecen los decants
       return `<article class="dc has-photo" data-d="${d.id}">
-      <div class="ph has-dec"><img loading="lazy" src="${esc(foto)}" alt="${esc(d.n)} ${esc(d.b)}">
+      <div class="ph has-dec${d.img ? " ph-fit" : ""}"><img loading="lazy" src="${esc(foto)}" alt="${esc(d.n)} ${esc(d.b)}">
         <div class="dv"><p class="dv-top">Decants · elige tu tamaño</p><div class="dv-row" role="radiogroup" aria-label="Tamaño del decant de ${esc(d.n)}">${mls(d)
           .map((ml) => vialBtn(d, ml, ml0, "dv-v"))
           .join("")}</div></div>
